@@ -1,0 +1,159 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build: omp_affinity (optimized)",
+            "type": "shell",
+            "command": "make",
+            "args": ["omp_affinity"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false
+            }
+        },
+        {
+            "label": "Build: affnity.x (debug)",
+            "type": "shell",
+            "command": "gcc",
+            "args": [
+                "-fopenmp",
+                "-g",
+                "-pthread",
+                "omp_affinity.c",
+                "-o",
+                "affnity.x"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false
+            }
+        },
+        {
+            "label": "Run: omp_affinity (compact, 4 threads)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "OMP_NUM_THREADS=4 ${workspaceFolder}/omp_affinity --strategy=compact"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Build: omp_affinity (optimized)",
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true
+            }
+        },
+        {
+            "label": "Run: omp_affinity (stride, 8 threads)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "OMP_NUM_THREADS=8 ${workspaceFolder}/omp_affinity --strategy=stride"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Build: omp_affinity (optimized)",
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true
+            }
+        },
+        {
+            "label": "Run: omp_affinity (numa, 4 threads)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "OMP_NUM_THREADS=4 ${workspaceFolder}/omp_affinity --strategy=numa"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Build: omp_affinity (optimized)",
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true
+            }
+        },
+        {
+            "label": "Run: affnity.x (compact, 2 threads)",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-c",
+                "OMP_NUM_THREADS=2 ${workspaceFolder}/affnity.x --strategy=compact"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Build: affnity.x (debug)",
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true
+            }
+        },
+        {
+            "label": "Debug: affnity.x (compact, 2 threads)",
+            "type": "shell",
+            "command": "gdb",
+            "args": [
+                "--args",
+                "${workspaceFolder}/affnity.x",
+                "--strategy=compact"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Build: affnity.x (debug)",
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true
+            },
+            "isBackground": false
+        },
+        {
+            "label": "Clean",
+            "type": "shell",
+            "command": "make",
+            "args": ["clean"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false
+            }
+        }
+    ]
+}

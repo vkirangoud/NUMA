@@ -1,0 +1,88 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "GDB: affnity.x (compact)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/affnity.x",
+            "args": ["--strategy=compact"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "OMP_NUM_THREADS",
+                    "value": "2"
+                }
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set print array-indexes on",
+                    "text": "set print array-indexes on",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "Build: affnity.x (debug)",
+            "miDebuggerPath": "/usr/bin/gdb"
+        },
+        {
+            "name": "GDB: affnity.x (stride, 4 threads)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/affnity.x",
+            "args": ["--strategy=stride"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "OMP_NUM_THREADS",
+                    "value": "4"
+                }
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "Build: affnity.x (debug)",
+            "miDebuggerPath": "/usr/bin/gdb"
+        },
+        {
+            "name": "GDB: affnity.x (numa, 4 threads)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/affnity.x",
+            "args": ["--strategy=numa"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [
+                {
+                    "name": "OMP_NUM_THREADS",
+                    "value": "4"
+                }
+            ],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "Build: affnity.x (debug)",
+            "miDebuggerPath": "/usr/bin/gdb"
+        }
+    ]
+}

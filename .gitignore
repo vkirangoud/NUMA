@@ -1,0 +1,29 @@
+# Ignore build artifacts
+*.o
+*.a
+*.so
+*.out
+*.exe
+
+# Ignore binaries
+omp_affinity
+affnity.x
+
+# Ignore debug files
+*.dSYM/
+*.su
+*.gch
+*.pch
+
+# Ignore temporary files
+*~
+*.swp
+*.swo
+.*.swp
+
+# Ignore VS Code settings (optional - comment out to track)
+# .vscode/
+
+# Ignore build directories
+build/
+dist/
